@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, GraduationCap } from 'lucide-react';
 import { apolloConfig } from '../data/apolloConfig';
+import logo from '../assets/logo.png';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -45,7 +46,7 @@ const Navbar = () => {
               className="flex items-center"
             >
               <img 
-                src="/src/assets/logo.png" 
+                src={logo} 
                 alt="Apollo Convent Logo" 
                 className="w-10 h-10 md:w-12 md:h-12 object-contain"
                 onError={(e) => {
