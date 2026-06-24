@@ -97,35 +97,35 @@ const Admission = () => {
       
       <div className="absolute top-0 left-0 w-full h-[40vh] bg-blue-900 -z-10"></div>
       
-      <div className="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-5 gap-0 bg-white shadow-2xl rounded-2xl overflow-hidden z-10">
+      <div className="max-w-[1000px] w-full mx-auto grid grid-cols-1 lg:grid-cols-5 gap-0 bg-white shadow-2xl rounded-[1.5rem] overflow-hidden z-10">
         
         {/* Left Side: Information & Branding */}
-        <div className="lg:col-span-2 p-8 md:p-10 bg-blue-900 relative flex flex-col justify-between border-r border-blue-800">
+        <div className="lg:col-span-2 p-6 md:p-8 bg-blue-900 relative flex flex-col justify-between border-r border-blue-800">
           
           <div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 text-yellow-400 text-[10px] font-bold tracking-[0.2em] mb-6 uppercase"
+              className="inline-flex items-center gap-2 text-yellow-400 text-[9px] font-black tracking-[0.2em] mb-5 uppercase"
             >
-              <span className="w-6 h-px bg-yellow-500"></span> Admissions 2026-27
+              <span className="w-5 h-px bg-yellow-500"></span> Admissions 2026-27
             </motion.div>
 
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-3xl md:text-4xl font-light text-white mb-4 leading-tight tracking-tight"
+              className="text-2xl md:text-3xl font-bold text-white mb-3 leading-tight tracking-tight"
             >
               Begin Your <br />
-              <span className="font-bold text-cyan-400">Journey Here</span>
+              <span className="font-black text-cyan-400">Journey Here</span>
             </motion.h2>
 
             <motion.p 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className="text-blue-100 text-sm md:text-base font-light leading-relaxed mb-8"
+              className="text-blue-100 text-[13px] md:text-sm font-medium leading-relaxed mb-6"
             >
               Join a community dedicated to academic excellence, innovation, and holistic development. Experience education that transforms.
             </motion.p>
@@ -135,20 +135,20 @@ const Admission = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="space-y-5 mt-4"
+            className="space-y-4 mt-3"
           >
             {[
               { title: "World-Class Faculty", desc: "Learn from the best educators in the region." },
               { title: "Modern Facilities", desc: "State-of-the-art laboratories & sports complexes." },
               { title: "Holistic Growth", desc: "Rigorous academics paired with strong values." }
             ].map((feature, idx) => (
-              <div key={idx} className="flex items-start gap-4">
+              <div key={idx} className="flex items-start gap-3">
                 <div className="mt-1 text-cyan-400">
-                  <GraduationCap size={20} strokeWidth={1.5} />
+                  <GraduationCap size={18} strokeWidth={2} />
                 </div>
                 <div>
-                  <h4 className="text-white font-medium text-base mb-1">{feature.title}</h4>
-                  <p className="text-xs text-blue-200 font-light">{feature.desc}</p>
+                  <h4 className="text-white font-bold text-sm mb-0.5">{feature.title}</h4>
+                  <p className="text-[11px] text-blue-200 font-medium">{feature.desc}</p>
                 </div>
               </div>
             ))}
@@ -156,32 +156,32 @@ const Admission = () => {
         </div>
 
         {/* Right Side: The Form */}
-        <div className="lg:col-span-3 p-8 md:p-10 bg-white relative">
+        <div className="lg:col-span-3 p-6 md:p-8 bg-white relative flex flex-col justify-center">
           <AnimatePresence>
             {isSubmitted ? (
               <motion.div 
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="h-full flex flex-col items-center justify-center text-center py-10"
+                className="h-full flex flex-col items-center justify-center text-center py-8"
               >
                 <motion.div 
                   initial={{ scale: 0 }}
                   animate={{ scale: 1, rotate: [0, 10, -10, 0] }}
                   transition={{ delay: 0.2, type: 'spring', duration: 0.6 }}
-                  className="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6"
+                  className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-5"
                 >
-                  <CheckCircle size={48} className="text-green-500" />
+                  <CheckCircle size={40} className="text-green-500" />
                 </motion.div>
-                <h3 className="text-3xl font-black text-blue-900 mb-4">Congratulations!</h3>
-                <p className="text-slate-600 text-lg mb-8 max-w-sm">
-                  Admission process completed successfully for <br/><span className="font-bold text-blue-950 uppercase">{formData.classApplying}</span> class.
+                <h3 className="text-2xl font-black text-blue-950 mb-3">Congratulations!</h3>
+                <p className="text-slate-600 text-base font-medium mb-6 max-w-xs">
+                  Admission process completed successfully for <br/><span className="font-black text-blue-950 uppercase">{formData.classApplying}</span> class.
                 </p>
                 <button 
                   onClick={() => {
                     setIsSubmitted(false);
                     setFormData({ studentName: '', dob: '', parentName: '', phone: '', email: '', classApplying: '' });
                   }}
-                  className="px-8 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-full transition-colors text-sm uppercase tracking-widest"
+                  className="px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-full transition-colors text-xs uppercase tracking-widest"
                 >
                   Submit Another
                 </button>
@@ -192,48 +192,48 @@ const Admission = () => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
               >
-                <h3 className="text-2xl md:text-3xl font-black text-blue-900 mb-2 tracking-tight">Application Form</h3>
-                <p className="text-slate-500 mb-8 font-medium text-sm md:text-base">Fill in the details below to request a callback from our team.</p>
+                <h3 className="text-xl md:text-2xl font-black text-blue-950 mb-1.5 tracking-tight">Application Form</h3>
+                <p className="text-slate-600 mb-6 font-semibold text-[13px] md:text-sm">Fill in the details below to request a callback from our team.</p>
                 
-                <form className="space-y-5" onSubmit={handleSubmit}>
+                <form className="space-y-4" onSubmit={handleSubmit}>
                   
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="relative">
-                      <label className="block text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-1">Student Name</label>
-                      <input name="studentName" value={formData.studentName} onChange={handleChange} type="text" className={`w-full bg-transparent border-b-2 ${errors.studentName ? 'border-red-500' : 'border-slate-200'} py-2 focus:border-slate-900 outline-none transition-colors font-medium text-slate-900 text-sm`} placeholder="John Doe" />
-                      {errors.studentName && <span className="absolute -bottom-4 left-0 text-[10px] text-red-500 font-bold">{errors.studentName}</span>}
+                      <label className="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1">Student Name</label>
+                      <input name="studentName" value={formData.studentName} onChange={handleChange} type="text" className={`w-full bg-transparent border-b-2 ${errors.studentName ? 'border-red-500' : 'border-slate-200'} py-1.5 focus:border-blue-950 outline-none transition-colors font-bold text-blue-950 text-[13px]`} placeholder="John Doe" />
+                      {errors.studentName && <span className="absolute -bottom-4 left-0 text-[9px] text-red-500 font-bold">{errors.studentName}</span>}
                     </div>
                     
                     <div className="relative">
-                      <label className="block text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-1">Date of Birth</label>
-                      <input name="dob" value={formData.dob} onChange={handleChange} type="text" onFocus={(e) => e.target.type = 'date'} onBlur={(e) => e.target.value === '' && (e.target.type = 'text')} className={`w-full bg-transparent border-b-2 ${errors.dob ? 'border-red-500' : 'border-slate-200'} py-2 focus:border-slate-900 outline-none transition-colors font-medium text-slate-900 text-sm`} placeholder="DD/MM/YYYY" />
-                      {errors.dob && <span className="absolute -bottom-4 left-0 text-[10px] text-red-500 font-bold">{errors.dob}</span>}
+                      <label className="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1">Date of Birth</label>
+                      <input name="dob" value={formData.dob} onChange={handleChange} type="text" onFocus={(e) => e.target.type = 'date'} onBlur={(e) => e.target.value === '' && (e.target.type = 'text')} className={`w-full bg-transparent border-b-2 ${errors.dob ? 'border-red-500' : 'border-slate-200'} py-1.5 focus:border-blue-950 outline-none transition-colors font-bold text-blue-950 text-[13px]`} placeholder="DD/MM/YYYY" />
+                      {errors.dob && <span className="absolute -bottom-4 left-0 text-[9px] text-red-500 font-bold">{errors.dob}</span>}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
                     <div className="relative">
-                      <label className="block text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-1">Parent / Guardian Name</label>
-                      <input name="parentName" value={formData.parentName} onChange={handleChange} type="text" className={`w-full bg-transparent border-b-2 ${errors.parentName ? 'border-red-500' : 'border-slate-200'} py-2 focus:border-slate-900 outline-none transition-colors font-medium text-slate-900 text-sm`} placeholder="Jane Doe" />
-                      {errors.parentName && <span className="absolute -bottom-4 left-0 text-[10px] text-red-500 font-bold">{errors.parentName}</span>}
+                      <label className="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1">Parent / Guardian Name</label>
+                      <input name="parentName" value={formData.parentName} onChange={handleChange} type="text" className={`w-full bg-transparent border-b-2 ${errors.parentName ? 'border-red-500' : 'border-slate-200'} py-1.5 focus:border-blue-950 outline-none transition-colors font-bold text-blue-950 text-[13px]`} placeholder="Jane Doe" />
+                      {errors.parentName && <span className="absolute -bottom-4 left-0 text-[9px] text-red-500 font-bold">{errors.parentName}</span>}
                     </div>
                     
                     <div className="relative">
-                      <label className="block text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-1">Phone Number (10 Digits)</label>
-                      <input name="phone" value={formData.phone} onChange={handleChange} maxLength="10" type="tel" className={`w-full bg-transparent border-b-2 ${errors.phone ? 'border-red-500' : 'border-slate-200'} py-2 focus:border-slate-900 outline-none transition-colors font-medium text-slate-900 text-sm`} placeholder="9876543210" />
-                      {errors.phone && <span className="absolute -bottom-4 left-0 text-[10px] text-red-500 font-bold">{errors.phone}</span>}
+                      <label className="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1">Phone Number (10 Digits)</label>
+                      <input name="phone" value={formData.phone} onChange={handleChange} maxLength="10" type="tel" className={`w-full bg-transparent border-b-2 ${errors.phone ? 'border-red-500' : 'border-slate-200'} py-1.5 focus:border-blue-950 outline-none transition-colors font-bold text-blue-950 text-[13px]`} placeholder="9876543210" />
+                      {errors.phone && <span className="absolute -bottom-4 left-0 text-[9px] text-red-500 font-bold">{errors.phone}</span>}
                     </div>
                   </div>
 
-                  <div className="relative pt-2">
-                    <label className="block text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-1">Email Address</label>
-                    <input name="email" value={formData.email} onChange={handleChange} type="email" className={`w-full bg-transparent border-b-2 ${errors.email ? 'border-red-500' : 'border-slate-200'} py-2 focus:border-slate-900 outline-none transition-colors font-medium text-slate-900 text-sm`} placeholder="hello@example.com" />
-                    {errors.email && <span className="absolute -bottom-4 left-0 text-[10px] text-red-500 font-bold">{errors.email}</span>}
+                  <div className="relative pt-1">
+                    <label className="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1">Email Address</label>
+                    <input name="email" value={formData.email} onChange={handleChange} type="email" className={`w-full bg-transparent border-b-2 ${errors.email ? 'border-red-500' : 'border-slate-200'} py-1.5 focus:border-blue-950 outline-none transition-colors font-bold text-blue-950 text-[13px]`} placeholder="hello@example.com" />
+                    {errors.email && <span className="absolute -bottom-4 left-0 text-[9px] text-red-500 font-bold">{errors.email}</span>}
                   </div>
 
-                  <div className="relative pt-2">
-                    <label className="block text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-1">Class Applying For</label>
-                    <select name="classApplying" value={formData.classApplying} onChange={handleChange} className={`w-full bg-transparent border-b-2 ${errors.classApplying ? 'border-red-500' : 'border-slate-200'} py-2 focus:border-slate-900 outline-none transition-colors font-medium text-slate-900 text-sm appearance-none cursor-pointer`}>
+                  <div className="relative pt-1">
+                    <label className="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1">Class Applying For</label>
+                    <select name="classApplying" value={formData.classApplying} onChange={handleChange} className={`w-full bg-transparent border-b-2 ${errors.classApplying ? 'border-red-500' : 'border-slate-200'} py-1.5 focus:border-blue-950 outline-none transition-colors font-bold text-blue-950 text-[13px] appearance-none cursor-pointer`}>
                       <option value="" disabled>Select a class</option>
                       <option value="Pre-Primary">Pre-Primary (Nursery - UKG)</option>
                       <option value="Primary">Primary (Class 1 - 5)</option>
@@ -241,22 +241,22 @@ const Admission = () => {
                       <option value="High School">High School (Class 9 - 10)</option>
                       <option value="Senior Secondary">Senior Secondary (Class 11 - 12)</option>
                     </select>
-                    <div className="absolute right-0 bottom-3 pointer-events-none text-slate-400">
-                      <ChevronRight size={16} className="transform rotate-90" />
+                    <div className="absolute right-0 bottom-2 pointer-events-none text-slate-500">
+                      <ChevronRight size={14} className="transform rotate-90" />
                     </div>
-                    {errors.classApplying && <span className="absolute -bottom-4 left-0 text-[10px] text-red-500 font-bold">{errors.classApplying}</span>}
+                    {errors.classApplying && <span className="absolute -bottom-4 left-0 text-[9px] text-red-500 font-bold">{errors.classApplying}</span>}
                   </div>
 
-                  <div className="pt-6">
+                  <div className="pt-4">
                     <motion.button 
                       type="submit"
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className="w-full bg-yellow-400 hover:bg-yellow-300 text-blue-950 font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-3 text-sm tracking-widest uppercase group shadow-md"
+                      className="w-full bg-yellow-400 hover:bg-yellow-300 text-blue-950 font-black py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 text-xs tracking-widest uppercase group shadow-md"
                     >
                       Submit Application
                     </motion.button>
-                    <p className="text-center text-[10px] text-slate-400 mt-4 font-medium">
+                    <p className="text-center text-[9px] text-slate-500 mt-3 font-semibold">
                       By submitting, you agree to our admission policies and consent to be contacted.
                     </p>
                   </div>
